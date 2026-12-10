@@ -1,0 +1,33 @@
+{
+  "name": "@consolidates/cli",
+  "version": "0.1.0",
+  "description": "Terminal-native CLI for Consolidate",
+  "license": "MIT",
+  "homepage": "https://consolidate.sh/docs/cli",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/consolidates/cli.git"
+  },
+  "type": "module",
+  "bin": {
+    "consolidate": "./src/cli.ts"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "bun run src/cli.ts",
+    "build": "bun build src/cli.ts --compile --outfile dist/consolidate",
+    "build:mac-arm64": "bun build src/cli.ts --compile --target=bun-darwin-arm64 --outfile dist/consolidate-darwin-arm64",
+    "build:mac-x64": "bun build src/cli.ts --compile --target=bun-darwin-x64 --outfile dist/consolidate-darwin-x64",
+    "build:linux-x64": "bun build src/cli.ts --compile --target=bun-linux-x64 --outfile dist/consolidate-linux-x64",
+    "test": "bun test tests/",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.9",
+    "typescript": "^5.6.3"
+  }
+}

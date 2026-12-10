@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bun test tests/
+
+      - name: Build release binaries
+        run: |
+          mkdir -p release
+          bun build src/cli.ts --compile --target=bun-darwin-arm64 --outfile release/consolidate-darwin-arm64
+          bun build src/cli.ts --compile --target=bun-darwin-x64 --outfile release/consolidate-darwin-x64
+          bun build src/cli.ts --compile --target=bun-linux-x64 --outfile release/consolidate-linux-x64
+          bun build src/cli.ts --compile --target=bun-linux-arm64 --outfile release/consolidate-linux-arm64
+          (cd release && sha256sum consolidate-* > checksums.txt)
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          generate_release_notes: true
